@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Learn English - Dayah Futuhul Mu'arif Al-Aziziyyah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>Dayah Futuhul Mu'arif Al-Aziziyyah</h1>
+            <h2>Sistem Absensi Learn English</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                
+                <div id="loginError" class="error-message">
+                    Username atau password salah!
+                </div>
+            </form>
+            
+            <div class="footer mt-20">
+                &copy; 2023 Dayah Futuhul Mu'arif Al-Aziziyyah - Bidang Pendidikan FMA
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="hidden">
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo-section">
+                    <div class="logo" id="logoContainer">
+                        <div class="logo-placeholder">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>Logo</div>
+                        </div>
+                    </div>
+                    <div class="pesantren-info">
+                        <h1>DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH</h1>
+                        <h2>Sistem Absensi Learn English</h2>
+                    </div>
+                </div>
+                
+                <div class="datetime">
+                    <span class="date" id="currentDate">Selasa, 27 Juni 2023</span>
+                    <span class="time" id="currentTime">00:00:00</span>
+                </div>
+            </header>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="mobile-menu-btn hidden">
+                <i class="fas fa-bars"></i> Menu
+            </button>
+
+            <!-- Mobile Overlay -->
+            <div id="mobileOverlay" class="mobile-overlay"></div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Sidebar Navigation -->
+                <nav class="sidebar" id="sidebar">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="user-details">
+                            <h3>Bidang Pendidikan FMA</h3>
+                            <p>Administrator Sistem</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="nav-menu">
+                        <li><a href="#" id="dashboardLink" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#" id="guruLink"><i class="fas fa-chalkboard-teacher"></i> Data Guru</a></li>
+                        <li><a href="#" id="santriLink"><i class="fas fa-user-graduate"></i> Data Santri</a></li>
+                        <li><a href="#" id="roomLink"><i class="fas fa-door-open"></i> Data Room</a></li>
+                        <li><a href="#" id="absensiLink"><i class="fas fa-clipboard-check"></i> Absensi</a></li>
+                        <li><a href="#" id="laporanLink"><i class="fas fa-chart-bar"></i> Laporan</a></li>
+                        <li><a href="#" id="kelulusanLink"><i class="fas fa-award"></i> Kelulusan</a></li>
+                        <li><a href="#" id="pengaturanLink"><i class="fas fa-cog"></i> Pengaturan</a></li>
+                    </ul>
+                    
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </nav>
+
+                <!-- Content Area -->
+                <main class="content">
+                    <div class="content-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                        <div id="breadcrumb">Dashboard</div>
+                    </div>
+                    
+                    <div id="contentArea">
+                        <!-- Dashboard Content -->
+                        <div id="dashboardContent">
+                            <p class="mb-20">Selamat datang di Sistem Absensi Learn English Dayah Futuhul Mu'arif Al-Aziziyyah. Gunakan menu di sebelah kiri untuk mengakses fitur yang tersedia.</p>
+                            
+                            <div class="dashboard-cards">
+                                <div class="card" data-link="guru">
+                                    <div class="card-icon">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                    </div>
+                                    <h3>Data Guru</h3>
+                                    <p>Kelola data guru pengajar program Learn English di pesantren.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalGuru">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="card" data-link="santri">
+                                    <div class="card-icon">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                    <h3>Data Santri</h3>
+                                    <p>Kelola data santri yang mengikuti program Learn English.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalSantri">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="card" data-link="room">
+                                    <div class="card-icon">
+                                        <i class="fas fa-door-open"></i>
+                                    </div>
+                                    <h3>Data Room</h3>
+                                    <p>Kelola data ruangan yang digunakan untuk pembelajaran.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalRoom">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="card" data-link="absensi">
+                                    <div class="card-icon">
+                                        <i class="fas fa-clipboard-check"></i>
+                                    </div>
+                                    <h3>Absensi</h3>
+                                    <p>Lakukan pencatatan kehadiran santri dan guru setiap sesi.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalAbsensi">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="card" data-link="laporan">
+                                    <div class="card-icon">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <h3>Laporan</h3>
+                                    <p>Lihat dan cetak laporan kehadiran dan statistik pembelajaran.</p>
+                                </div>
+                                
+                                <div class="card" data-link="kelulusan">
+                                    <div class="card-icon">
+                                        <i class="fas fa-award"></i>
+                                    </div>
+                                    <h3>Kelulusan</h3>
+                                    <p>Kelola data kelulusan dan sertifikat santri program Learn English.</p>
+                                    <div class="mt-20 text-center">
+                                        <span class="stat-number" id="totalLulus">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Data Guru Content -->
+                        <div id="guruContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-chalkboard-teacher"></i> Data Guru</h2>
+                                <button class="action-btn add-btn" id="tambahGuruBtn">
+                                    <i class="fas fa-plus"></i> Tambah Guru Baru
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchGuru" placeholder="Cari guru berdasarkan NIS, nama, atau jabatan...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterJabatan">
+                                        <option value="">Semua Jabatan</option>
+                                        <option value="Guru Senior">Guru Senior</option>
+                                        <option value="Guru Madya">Guru Madya</option>
+                                        <option value="Guru Junior">Guru Junior</option>
+                                    </select>
+                                    <select id="filterKelasMengajar">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportGuru">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printGuru">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableGuru" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>NIS</th>
+                                            <th>Nama</th>
+                                            <th>Jabatan</th>
+                                            <th>Kelas Mengajar</th>
+                                            <th>Alamat</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="guruTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Data Santri Content -->
+                        <div id="santriContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-user-graduate"></i> Data Santri</h2>
+                                <button class="action-btn add-btn" id="tambahSantriBtn">
+                                    <i class="fas fa-plus"></i> Tambah Santri Baru
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchSantri" placeholder="Cari santri berdasarkan NIS, nama, atau kelas...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterKelasSantri">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                    <select id="filterJenisKelamin">
+                                        <option value="">Semua Jenis Kelamin</option>
+                                        <option value="Laki-laki">Laki-laki</option>
+                                        <option value="Perempuan">Perempuan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportSantri">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printSantri">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableSantri" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>NIS</th>
+                                            <th>Nama</th>
+                                            <th>JK</th>
+                                            <th>Kelas</th>
+                                            <th>Alamat</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="santriTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Data Room Content -->
+                        <div id="roomContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-door-open"></i> Data Room</h2>
+                                <button class="action-btn add-btn" id="tambahRoomBtn">
+                                    <i class="fas fa-plus"></i> Tambah Room Baru
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchRoom" placeholder="Cari room berdasarkan kelas atau nama guru...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterKelasRoom">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportRoom">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printRoom">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableRoom" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Kelas</th>
+                                            <th>Nama Guru</th>
+                                            <th>Jumlah Siswa</th>
+                                            <th>Kapasitas</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="roomTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Absensi Content -->
+                        <div id="absensiContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-clipboard-check"></i> Absensi</h2>
+                                <button class="action-btn add-btn" id="tambahAbsensiBtn">
+                                    <i class="fas fa-plus"></i> Buat Absensi Baru
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchAbsensi" placeholder="Cari absensi berdasarkan nama atau NIS...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterTanggalAbsensi">
+                                        <option value="">Semua Tanggal</option>
+                                        <!-- Opsi tanggal akan diisi oleh JavaScript -->
+                                    </select>
+                                    <select id="filterSesiAbsensi">
+                                        <option value="">Semua Sesi</option>
+                                        <option value="Pagi (08.00 WIB)">Pagi (08.00 WIB)</option>
+                                        <option value="Malam (20.00 WIB)">Malam (20.00 WIB)</option>
+                                    </select>
+                                    <select id="filterKelasAbsensi">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportAbsensi">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printAbsensi">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableAbsensi" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Tanggal</th>
+                                            <th>Sesi</th>
+                                            <th>NIS</th>
+                                            <th>Nama</th>
+                                            <th>Kelas</th>
+                                            <th>Hadir</th>
+                                            <th>Izin</th>
+                                            <th>Alpa</th>
+                                            <th>Sakit</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="absensiTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Laporan Content -->
+                        <div id="laporanContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-chart-bar"></i> Laporan</h2>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchLaporan" placeholder="Cari laporan berdasarkan nama atau kelas...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterBulanLaporan">
+                                        <option value="">Semua Bulan</option>
+                                        <option value="01">Januari</option>
+                                        <option value="02">Februari</option>
+                                        <option value="03">Maret</option>
+                                        <option value="04">April</option>
+                                        <option value="05">Mei</option>
+                                        <option value="06">Juni</option>
+                                        <option value="07">Juli</option>
+                                        <option value="08">Agustus</option>
+                                        <option value="09">September</option>
+                                        <option value="10">Oktober</option>
+                                        <option value="11">November</option>
+                                        <option value="12">Desember</option>
+                                    </select>
+                                    <select id="filterTahunLaporan">
+                                        <option value="">Semua Tahun</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2024">2024</option>
+                                    </select>
+                                    <select id="filterKelasLaporan">
+                                        <option value="">Semua Kelas</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportLaporan">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printLaporan">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableLaporan" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Bulan</th>
+                                            <th>Kelas</th>
+                                            <th>Jumlah Santri</th>
+                                            <th>Hadir (%)</th>
+                                            <th>Izin (%)</th>
+                                            <th>Alpa (%)</th>
+                                            <th>Sakit (%)</th>
+                                            <th>Rata-rata Kehadiran</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="laporanTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <canvas id="chartLaporan"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Kelulusan Content -->
+                        <div id="kelulusanContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-award"></i> Kelulusan</h2>
+                                <button class="action-btn add-btn" id="tambahKelulusanBtn">
+                                    <i class="fas fa-plus"></i> Tambah Kelulusan
+                                </button>
+                            </div>
+                            
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <input type="text" id="searchKelulusan" placeholder="Cari berdasarkan NIS, nama, atau nomor sertifikat...">
+                                </div>
+                                <div class="filter-box">
+                                    <select id="filterGenerasi">
+                                        <option value="">Semua Generasi</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2024">2024</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="export-print">
+                                <button class="export-btn" id="exportKelulusan">
+                                    <i class="fas fa-file-export"></i> Export Data
+                                </button>
+                                <button class="print-btn" id="printKelulusan">
+                                    <i class="fas fa-print"></i> Cetak
+                                </button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table id="tableKelulusan" class="display">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>NIS</th>
+                                            <th>Nama</th>
+                                            <th>Alamat</th>
+                                            <th>Tanggal Kelulusan</th>
+                                            <th>Generasi</th>
+                                            <th>No. Sertifikat</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kelulusanTableBody">
+                                        <!-- Data akan diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Pengaturan Content -->
+                        <div id="pengaturanContent" class="hidden">
+                            <div class="content-header">
+                                <h2><i class="fas fa-cog"></i> Pengaturan</h2>
+                            </div>
+                            
+                            <div class="form-container">
+                                <h3>Upload Logo</h3>
+                                <form id="formLogo">
+                                    <div class="form-group">
+                                        <label for="logoUpload">Unggah Logo Baru</label>
+                                        <input type="file" id="logoUpload" accept="image/*">
+                                        <p class="mt-20">Format yang didukung: JPG, PNG, GIF. Maksimal ukuran: 2MB.</p>
+                                    </div>
+                                    
+                                    <button type="submit" class="login-btn">
+                                        <i class="fas fa-upload"></i> Upload Logo
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div class="form-container mt-20">
+                                <h3>Pengaturan Akun</h3>
+                                <form id="formAkun">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="usernameSetting">Username</label>
+                                            <input type="text" id="usernameSetting" value="bidangpendidikanfma" readonly>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="passwordBaru">Password Baru</label>
+                                            <input type="password" id="passwordBaru" placeholder="Masukkan password baru">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="konfirmasiPassword">Konfirmasi Password</label>
+                                            <input type="password" id="konfirmasiPassword" placeholder="Konfirmasi password baru">
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="login-btn">
+                                        <i class="fas fa-save"></i> Simpan Perubahan
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+            
+            <div class="footer">
+                &copy; 2023 Dayah Futuhul Mu'arif Al-Aziziyyah - Bidang Pendidikan FMA | Sistem Absensi Learn English
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Data -->
+    <div id="modalGuru" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalGuruTitle">Tambah Guru Baru</h3>
+                <button class="close-modal" id="closeModalGuru">&times;</button>
+            </div>
+            <form id="formModalGuru">
+                <input type="hidden" id="guruId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalNis">NIS</label>
+                        <input type="text" id="modalNis" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNamaGuru">Nama Lengkap</label>
+                        <input type="text" id="modalNamaGuru" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalJabatan">Jabatan</label>
+                        <select id="modalJabatan" required>
+                            <option value="">Pilih Jabatan</option>
+                            <option value="Guru Senior">Guru Senior</option>
+                            <option value="Guru Madya">Guru Madya</option>
+                            <option value="Guru Junior">Guru Junior</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalKelasMengajar">Kelas Mengajar</label>
+                        <select id="modalKelasMengajar" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalAlamatGuru">Alamat</label>
+                        <textarea id="modalAlamatGuru" rows="3" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Santri -->
+    <div id="modalSantri" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalSantriTitle">Tambah Santri Baru</h3>
+                <button class="close-modal" id="closeModalSantri">&times;</button>
+            </div>
+            <form id="formModalSantri">
+                <input type="hidden" id="santriId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalNisSantri">NIS</label>
+                        <input type="text" id="modalNisSantri" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNamaSantri">Nama Lengkap</label>
+                        <input type="text" id="modalNamaSantri" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalJenisKelamin">Jenis Kelamin</label>
+                        <select id="modalJenisKelamin" required>
+                            <option value="">Pilih Jenis Kelamin</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalKelasSantri">Kelas</label>
+                        <select id="modalKelasSantri" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalAlamatSantri">Alamat</label>
+                        <textarea id="modalAlamatSantri" rows="3" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Room -->
+    <div id="modalRoom" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalRoomTitle">Tambah Room Baru</h3>
+                <button class="close-modal" id="closeModalRoom">&times;</button>
+            </div>
+            <form id="formModalRoom">
+                <input type="hidden" id="roomId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalKelasRoom">Kelas</label>
+                        <select id="modalKelasRoom" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNamaGuruRoom">Nama Guru</label>
+                        <select id="modalNamaGuruRoom" required>
+                            <option value="">Pilih Guru</option>
+                            <!-- Opsi akan diisi oleh JavaScript -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalKapasitasRoom">Kapasitas</label>
+                        <input type="number" id="modalKapasitasRoom" min="1" max="50" value="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalJumlahSiswa">Jumlah Siswa</label>
+                        <input type="number" id="modalJumlahSiswa" min="0" max="50" value="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalTambahkanSiswa">Tambahkan Siswa ke Room (Pilih Nama)</label>
+                        <select id="modalTambahkanSiswa" multiple>
+                            <!-- Opsi akan diisi oleh JavaScript -->
+                        </select>
+                        <small>Tekan Ctrl/Cmd untuk memilih lebih dari satu siswa</small>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal untuk Tambah/Edit Kelulusan -->
+    <div id="modalKelulusan" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalKelulusanTitle">Tambah Kelulusan</h3>
+                <button class="close-modal" id="closeModalKelulusan">&times;</button>
+            </div>
+            <form id="formModalKelulusan">
+                <input type="hidden" id="kelulusanId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalPilihSantri">Pilih Santri</label>
+                        <select id="modalPilihSantri" required>
+                            <option value="">Pilih Santri</option>
+                            <!-- Opsi akan diisi oleh JavaScript -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalTanggalKelulusan">Tanggal Kelulusan</label>
+                        <input type="date" id="modalTanggalKelulusan" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalGenerasi">Generasi</label>
+                        <input type="text" id="modalGenerasi" placeholder="Contoh: 2023" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNoSertifikat">No. Sertifikat</label>
+                        <input type="text" id="modalNoSertifikat" placeholder="Contoh: CERT-2023-001" required>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal untuk Absensi -->
+    <div id="modalAbsensi" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalAbsensiTitle">Buat Absensi Baru</h3>
+                <button class="close-modal" id="closeModalAbsensi">&times;</button>
+            </div>
+            <form id="formModalAbsensi">
+                <input type="hidden" id="absensiId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalTanggalAbsensi">Tanggal</label>
+                        <input type="date" id="modalTanggalAbsensi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalSesiAbsensi">Sesi</label>
+                        <select id="modalSesiAbsensi" required>
+                            <option value="">Pilih Sesi</option>
+                            <option value="Pagi (08.00 WIB)">Pagi (08.00 WIB)</option>
+                            <option value="Malam (20.00 WIB)">Malam (20.00 WIB)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalKelasAbsensi">Kelas</label>
+                        <select id="modalKelasAbsensi" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalGuruAbsensi">Guru Pengajar</label>
+                        <select id="modalGuruAbsensi" required>
+                            <option value="">Pilih Guru</option>
+                            <!-- Opsi akan diisi oleh JavaScript -->
+                        </select>
+                    </div>
+                </div>
+                <div id="daftarSantriAbsensi">
+                    <!-- Daftar santri akan ditampilkan di sini -->
+                </div>
+                <button type="submit" class="login-btn">Simpan Absensi</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script untuk library eksternal -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Script aplikasi -->
+    <script src="app.js"></script>
+</body>
+</html>
